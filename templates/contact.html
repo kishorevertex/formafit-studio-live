@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | FormaFit Studio{% endblock %}
+
+{% block content %}
+
+<section class="contact-hero">
+    <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+
+    <h1>
+        Let's start a <em>conversation.</em>
+    </h1>
+
+    <p>
+        Have a question about our programs or membership?
+        Send us a message and our team will be happy to help.
+    </p>
+</section>
+
+<section class="contact-page section">
+
+    <div class="contact-information">
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h2>
+            Every journey starts
+            <em>somewhere.</em>
+        </h2>
+
+        <p>
+            Whether you're new to fitness or looking
+            for your next challenge, we're here to help.
+        </p>
+
+    <div class="contact-detail">
+        <span>01 / EMAIL US</span>
+
+        <h3>formafitstudio@gmail.com</h3>
+
+        <p>
+        Have questions? Send us an email anytime.
+        </p>
+
+        <a href="mailto:formafitstudio@gmail.com">
+        Send Email ↗
+        </a>
+    </div>
+
+
+        <div class="contact-detail">
+            <span>02 / STUDIO HOURS</span>
+
+        <h3>Monday – Friday</h3>
+        <p>5:00 AM – 10:00 PM</p>
+
+        <h3>Saturday</h3>
+        <p>6:00 AM – 9:00 PM</p>
+
+        <h3>Sunday</h3>
+        <p>7:00 AM – 12:00 PM</p>
+        </div>
+
+        <div class="contact-detail">
+            <span>03 / COMMUNITY</span>
+            <h3>Stronger Together 💪</h3>
+            <p>
+        Join our fitness community, stay motivated,
+        share your progress, and achieve your goals
+        together.
+            </p>
+        </div>
+    </div>
+
+    <div class="contact-form-card">
+
+        <h2>Send us a message</h2>
+
+        <p>Fill in the details below.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="contact-success" role="status">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="contact-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">
+                    Full Name
+                </label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">
+                    Email Address
+                </label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.subject.id_for_label }}">
+                    Subject
+                </label>
+                {{ form.subject }}
+                {{ form.subject.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.message.id_for_label }}">
+                    Your Message
+                </label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+
+            <button type="submit" class="contact-submit">
+                Send Message ↗
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

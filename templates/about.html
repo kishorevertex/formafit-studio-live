@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | FormaFit Studio{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <span class="eyebrow">GET TO KNOW US</span>
+
+    <h1>
+        More than fitness.<br>
+        <em>A way of life.</em>
+    </h1>
+
+    <p>
+        At FormaFit Studio, we believe fitness should make
+        you feel stronger, happier, and more confident.
+        Every journey begins with one step.
+    </p>
+</section>
+
+<section class="about-story section">
+    <div class="story-content">
+        <span class="eyebrow">OUR STORY</span>
+
+        <h2>
+            Built for movement.<br>
+            <em>Made for everyone.</em>
+        </h2>
+
+        <p>
+            FormaFit Studio was created around one simple idea:
+            fitness should be accessible, enjoyable, and personal.
+        </p>
+
+        <p>
+            Whether you're beginning your fitness journey or
+            working toward your next goal, we provide a
+            welcoming environment to help you grow.
+        </p>
+
+        <a href="{% url 'home' %}#programs" class="primary-button">
+            Explore our programs ↗
+        </a>
+    </div>
+
+    <div class="story-art">
+        <span>STRONGER<br>EVERY<br>DAY<span class="accent">.</span></span>
+    </div>
+</section>
+
+<section class="about-values section">
+    <div class="about-values-heading">
+        <span class="eyebrow">WHAT WE BELIEVE</span>
+        <h2>Our core <em>values.</em></h2>
+        <p>
+            The principles that guide every workout,
+            every session, and every member's journey.
+        </p>
+    </div>
+
+    <div class="about-value-grid">
+        <article class="about-value-card">
+            <span class="value-icon">✦</span>
+            <h3>Consistency</h3>
+            <p>
+                Small steps every day create meaningful,
+                lasting results.
+            </p>
+        </article>
+
+        <article class="about-value-card">
+            <span class="value-icon">✳</span>
+            <h3>Confidence</h3>
+            <p>
+                We help you discover your strength
+                and believe in yourself.
+            </p>
+        </article>
+
+        <article class="about-value-card">
+            <span class="value-icon">♡</span>
+            <h3>Community</h3>
+            <p>
+                A supportive space where everyone
+                belongs and grows together.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="about-cta section">
+    <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+
+    <h2>
+        Ready to find <em>your strong?</em>
+    </h2>
+
+    <p>
+        Join a community that celebrates progress,
+        movement, and a healthier lifestyle.
+    </p>
+
+    <a href="{% url 'home' %}#membership" class="primary-button">
+        Join FormaFit Studio ↗
+    </a>
+</section>
+
+{% endblock %}

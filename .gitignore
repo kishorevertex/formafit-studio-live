@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Database
+db.sqlite3
+db.sqlite3-*
+
+# Secret files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Generated static files
+staticfiles/
+
+# VS Code
+.vscode/
+.idea/
+.venv-test/

@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Home | FormaFit Studio
+{% endblock %}
+
+{% block content %}
+
+<main>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                WELCOME TO FORMAFIT STUDIO
+            </span>
+
+            <h1>
+                Strength looks<br>
+                <em>good on you.</em>
+            </h1>
+
+            <p>
+                A different kind of fitness experience.
+                Thoughtful training, feel-good movement,
+                and a stronger version of you.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'programs' %}"
+                   class="primary-button">
+                    Explore our programs ↗
+                </a>
+
+                <a href="#about"
+                   class="text-button">
+                    Discover our story →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+
+            <div class="circle circle-one"></div>
+
+            <div class="circle circle-two"></div>
+
+            <div class="hero-art-text">
+                MOVE<br>
+                WITH<br>
+                INTENTION<span>.</span>
+            </div>
+
+            <div class="hero-sticker">
+                YOUR SPACE TO GROW ✦
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="intro section" id="about">
+
+        <span class="eyebrow">
+            THE FORMAFIT PHILOSOPHY
+        </span>
+
+        <h2>
+            Wellness that <em>fits your life.</em>
+        </h2>
+
+        <p>
+            Fitness isn't about being perfect.
+            It's about showing up, feeling good,
+            and becoming stronger every day.
+
+            At FormaFit, we make room for every body
+            and every beginning.
+        </p>
+
+        <div class="values">
+
+            <div>
+                <strong>01</strong>
+                <span>Move with purpose</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Grow at your pace</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Feel your best</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="programs section" id="programs">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    FIND YOUR FLOW
+                </span>
+
+                <h2>
+                    Movement for <em>every mood.</em>
+                </h2>
+
+            </div>
+
+            <p>
+                Explore training that meets you
+                where you are.
+            </p>
+
+        </div>
+
+        <div class="program-grid">
+
+            <article class="program-card strength">
+
+                <span class="program-number">
+                    01 / STRENGTH
+                </span>
+
+                <div class="program-symbol">✳</div>
+
+                <h3>Strength Training</h3>
+
+                <p>
+                    Build confidence, power,
+                    and lasting strength.
+                </p>
+
+                <a href="{% url 'workout_list' %}">
+                    Get started ↗
+                </a>
+
+            </article>
+
+            <article class="program-card yoga">
+
+                <span class="program-number">
+                    02 / BALANCE
+                </span>
+
+                <div class="program-symbol">◌</div>
+
+                <h3>Yoga & Wellness</h3>
+
+                <p>
+                    Slow down, reconnect,
+                    and find your balance.
+                </p>
+
+                <a href="{% url 'workout_list' %}">
+                    Get started ↗
+                </a>
+
+            </article>
+
+            <article class="program-card group">
+
+                <span class="program-number">
+                    03 / COMMUNITY
+                </span>
+
+                <div class="program-symbol">✦</div>
+
+                <h3>Group Sessions</h3>
+
+                <p>
+                    Move together and find
+                    motivation in community.
+                </p>
+
+                <a href="{% url 'workout_list' %}">
+                    Get started ↗
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="membership section" id="membership">
+
+        <span class="eyebrow">
+            YOUR NEXT CHAPTER STARTS HERE
+        </span>
+
+        <h2>
+            Make space for <em>your strong.</em>
+        </h2>
+
+        <p>
+            Your fitness journey deserves a place
+            where you belong.
+
+            Come as you are.
+            Grow into who you want to be.
+        </p>
+
+        <a href="{% url 'membership_plans' %}"
+           class="primary-button">
+            Become a member ↗
+        </a>
+
+    </section>
+
+    <section class="contact section" id="contact">
+
+        <div>
+
+            <span class="eyebrow">
+                SAY HELLO
+            </span>
+
+            <h2>
+                Let's get <em>moving.</em>
+            </h2>
+
+            <p>
+                Questions about joining?
+                We'd love to hear from you.
+            </p>
+
+        </div>
+
+        <a href="mailto:kishorethangavel007@gmail.com" class="primary-button">
+            Contact Kishore ↗
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+
+    .checkout-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        background: #f8f5f0;
+    }
+
+    .checkout-card {
+        width: 100%;
+        max-width: 480px;
+        padding: 40px;
+        border-radius: 24px;
+        background: #241a16;
+        color: #fff8ed;
+        box-shadow: 0 20px 55px rgba(36, 26, 22, 0.18);
+    }
+
+    .checkout-label {
+        color: #c9a16c;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 12px;
+    }
+
+    .checkout-card h1 {
+        font-size: 32px;
+        margin: 14px 0;
+        color: #fff8ed;
+    }
+
+    .checkout-description {
+        color: #d1c2b5;
+        line-height: 1.7;
+    }
+
+    .checkout-price {
+        font-size: 46px;
+        font-weight: 800;
+        color: #e5b879;
+        margin: 25px 0 8px;
+    }
+
+    .checkout-duration {
+        color: #c9b9a8;
+        margin-bottom: 28px;
+    }
+
+    .checkout-divider {
+        border: 0;
+        border-top: 1px solid #55443a;
+        margin: 25px 0;
+    }
+
+    .checkout-notice {
+        background: #392c25;
+        padding: 16px;
+        border-radius: 12px;
+        color: #ead4b7;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .checkout-button {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        background: #c99b60;
+        color: #201713;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .checkout-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .checkout-back {
+        display: block;
+        text-align: center;
+        color: #d5c5b5;
+        margin-top: 22px;
+        text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+        .checkout-card {
+            padding: 28px 22px;
+        }
+
+        .checkout-card h1 {
+            font-size: 27px;
+        }
+    }
+    
+/* Demo payment buttons */
+
+.demo-payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkout-failed {
+    background: #673c36;
+    color: #fff1eb;
+}
+
+.checkout-cancelled {
+    background: transparent;
+    color: #e5b879;
+    border: 1px solid #c99b60;
+}
+
+.checkout-button:hover {
+    filter: brightness(1.1);
+}
+
+.checkout-button:focus-visible {
+    outline: 3px solid #f0c88e;
+    outline-offset: 3px;
+}

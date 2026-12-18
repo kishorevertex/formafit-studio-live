@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard | FormaFit Studio{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-hero">
+    <span class="eyebrow">YOUR MEMBER SPACE</span>
+
+    <h1>
+        Welcome back,
+        <em>{{ user.first_name|default:user.username }}!</em>
+    </h1>
+
+    <p>
+        Every step counts. Keep moving toward your goals.
+    </p>
+</section>
+
+<section class="dashboard-section section">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="eyebrow">YOUR FITNESS OVERVIEW</span>
+            <h2>Your journey <em>at a glance.</em></h2>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <article class="dashboard-card">
+            <span class="dashboard-label">MEMBERSHIP</span>
+            <h3>{{ membership }}</h3>
+            <p>Your current membership status</p>
+        </article>
+
+        <article class="dashboard-card">
+            <span class="dashboard-label">WORKOUTS</span>
+            <h3>{{ workout_count }}</h3>
+            <p>Workouts completed</p>
+        </article>
+
+        
+<article class="dashboard-card">
+
+    <span class="dashboard-label">
+        ATTENDANCE
+    </span>
+
+    <h3>{{ attendance_count }}</h3>
+
+    <p>Total gym visits</p>
+
+    {% if checked_in_today %}
+
+        <div class="checkin-success">
+            ✓ Checked in today
+        </div>
+
+    {% elif has_active_membership %}
+
+        <form method="POST"
+              action="{% url 'gym_check_in' %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="checkin-button">
+                Check In to Gym ↗
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'membership_plans' %}"
+           class="checkin-button">
+            Get Membership ↗
+        </a>
+
+    {% endif %}
+
+</article>
+
+    </div>
+
+    
+<div class="dashboard-actions">
+
+    <a href="{% url 'workout_list' %}"
+       class="primary-button">
+        My Workouts ↗
+    </a>
+
+    <a href="{% url 'workout_history' %}"
+       class="history-button">
+        Workout History ↗
+    </a>
+
+</div>
+
+
+</section>
+
+{% endblock %}

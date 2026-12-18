@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Programs | FormaFit Studio{% endblock %}
+
+{% block content %}
+
+<section class="programs-hero">
+    <span class="eyebrow">EXPLORE YOUR POTENTIAL</span>
+    <h1>Find your <em>kind of strong.</em></h1>
+    <p>
+        Every fitness journey is different.
+        Discover a program that fits your goals and lifestyle.
+    </p>
+</section>
+
+<section class="programs-page section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">OUR TRAINING PROGRAMS</span>
+            <h2>Made for <em>your goals.</em></h2>
+        </div>
+    </div>
+
+    <div class="programs-page-grid">
+
+        <article class="training-card">
+            <span class="training-icon">✳</span>
+            <span class="training-tag">STRENGTH</span>
+            <h3>Strength Training</h3>
+            <p>Improve strength and endurance with guided resistance workouts.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+        <article class="training-card">
+            <span class="training-icon">◌</span>
+            <span class="training-tag">WELLNESS</span>
+            <h3>Yoga & Wellness</h3>
+            <p>Build flexibility, improve balance, and relax your mind.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+        <article class="training-card">
+            <span class="training-icon">↗</span>
+            <span class="training-tag">FITNESS</span>
+            <h3>Weight Loss</h3>
+            <p>Develop healthy habits with sustainable workouts and movement.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+        <article class="training-card">
+            <span class="training-icon">◆</span>
+            <span class="training-tag">MUSCLE</span>
+            <h3>Muscle Building</h3>
+            <p>Follow progressive training routines focused on muscle growth.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+        <article class="training-card">
+            <span class="training-icon">♡</span>
+            <span class="training-tag">ENDURANCE</span>
+            <h3>Cardio Fitness</h3>
+            <p>Improve cardiovascular fitness and boost your energy.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+        <article class="training-card">
+            <span class="training-icon">✦</span>
+            <span class="training-tag">COMMUNITY</span>
+            <h3>Group Training</h3>
+            <p>Stay motivated through energetic and supportive group workouts.</p>
+            <a href="{% url 'home' %}#membership">Explore membership ↗</a>
+        </article>
+
+    </div>
+</section>
+
+<section class="programs-bottom section">
+    <span class="eyebrow">START YOUR FITNESS JOURNEY</span>
+    <h2>Your goals. <em>Our guidance.</em></h2>
+    <p>Choose your path and start building a stronger you.</p>
+    <a href="{% url 'home' %}#membership" class="primary-button">
+        Join FormaFit Studio ↗
+    </a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#120d0b">
+
+    <meta
+      name="description"
+      content="FormaFit Studio — strength looks good on you. Enter your next chapter."
+    >
+
+    <title>FormaFit Studio | The World of Strength</title>
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    >
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    >
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+
+    <link
+      rel="stylesheet"
+      href="{% static 'css/welcome.css' %}"
+    >
+
+    <script
+      type="module"
+      src="{% static 'js/welcome3d.js' %}"
+    ></script>
+  </head>
+
+  <body class="welcome-page">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="welcome-header">
+      <a
+        class="brand"
+        href="{% url 'welcome' %}"
+        aria-label="FormaFit Studio welcome"
+      >FORMA<span>FIT</span><i>.</i></a>
+
+      <span class="header-label">
+        A NEW ERA OF STRENGTH
+      </span>
+
+      <a class="header-link" href="{% url 'home' %}">
+        EXPLORE STUDIO
+        <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          WELCOME TO YOUR STRONGER SELF
+        </p>
+
+        <h1>
+          Strength looks<br>
+          <em>good on you.</em>
+        </h1>
+
+        <p class="hero-description">
+          A space to move, grow, and become your best.
+          Step into a world built around your strength.
+        </p>
+      </div>
+
+      <section
+        class="scene-section"
+        aria-label="Animated bronze globe with rotating gym equipment"
+      >
+        <div class="scene-glow" aria-hidden="true"></div>
+
+        <div
+          id="gym-scene"
+          class="gym-scene"
+          aria-hidden="true"
+        >
+          <div class="scene-fallback">
+            <div class="fallback-orb"></div>
+
+            <span>THE WORLD OF STRENGTH</span>
+          </div>
+        </div>
+
+        <div class="scene-caption scene-caption-left">
+          01 / PUSH YOUR LIMITS
+        </div>
+
+        <div class="scene-caption scene-caption-right">
+          BUILT TO BECOME / 2026
+        </div>
+      </section>
+
+      <div class="hero-bottom">
+        <p class="values">
+          DISCIPLINE
+          <span>✦</span>
+          STRENGTH
+          <span>✦</span>
+          TRANSFORMATION
+        </p>
+
+        <a class="enter-button" href="{% url 'home' %}">
+          <span>ENTER STUDIO</span>
+
+          <span class="button-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+
+        <p class="bottom-note">
+          YOUR JOURNEY STARTS HERE
+        </p>
+      </div>
+    </main>
+
+    <footer class="welcome-footer">
+      <span>© 2026 FORMAFIT STUDIO</span>
+      <span>MADE FOR THE STRONGER YOU</span>
+    </footer>
+  </body>
+</html>

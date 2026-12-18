@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Workouts | FormaFit Studio{% endblock %}
+
+{% block content %}
+
+<section class="workouts-hero">
+    <span class="eyebrow">YOUR TRAINING SPACE</span>
+
+    <h1>Train with <em>purpose.</em></h1>
+
+    <p>
+        Explore workout plans, build strength,
+        and work toward your fitness goals.
+    </p>
+</section>
+
+<section class="workouts-section section">
+
+    <div class="workouts-heading">
+        <span class="eyebrow">WORKOUT LIBRARY</span>
+        <h2>Find your <em>next workout.</em></h2>
+    </div>
+
+    <div class="workout-grid">
+
+        {% for plan in plans %}
+
+        <article class="workout-card">
+
+            <div class="workout-card-top">
+                <span class="workout-difficulty">
+                    {{ plan.difficulty }}
+                </span>
+
+                <span class="workout-duration">
+                    {{ plan.duration_weeks }} weeks
+                </span>
+            </div>
+
+            <h3>{{ plan.name }}</h3>
+
+            <p>{{ plan.description }}</p>
+
+            <div class="workout-goal">
+                <strong>Goal:</strong> {{ plan.goal }}
+            </div>
+
+            <div class="exercise-list">
+                <h4>Exercises</h4>
+
+                {% for exercise in plan.exercises.all %}
+
+                <div class="exercise-item">
+                    <div>
+                        <strong>{{ exercise.name }}</strong>
+                        <span>{{ exercise.muscle_group }}</span>
+                    </div>
+
+                    <div class="exercise-details">
+                        {{ exercise.sets }} × {{ exercise.reps }}
+                    </div>
+                </div>
+
+                {% empty %}
+
+                <p>No exercises added yet.</p>
+
+                {% endfor %}
+            </div>
+
+        
+            <form
+                method="POST"
+                action="{% url 'complete_workout' plan.id %}"
+                class="complete-workout-form"
+>
+{% csrf_token %}
+
+            <button type="submit" class="complete-workout-btn">
+                 ✓ Mark Workout Complete
+            </button>
+            </form>
+
+
+        </article>
+
+        {% empty %}
+
+        <div class="workout-empty">
+            <h3>No workout plans available yet.</h3>
+            <p>
+                Add your first workout plan through Django Admin.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

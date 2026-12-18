@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Demo Checkout | FormaFit Studio
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+
+<section class="checkout-wrapper">
+    <div class="checkout-card">
+    
+        <p class="checkout-label">
+            FormaFit Studio
+        </p>
+
+        <h1>Membership Checkout</h1>
+
+        <p class="checkout-description">
+            Review your selected membership before
+            continuing to the demo payment.
+        </p>
+
+        <hr class="checkout-divider">
+
+        <h2>{{ plan.name }} Membership</h2>
+
+        <div class="checkout-price">
+            ₹{{ plan.price }}
+        </div>
+
+        <p class="checkout-duration">
+            Valid for {{ plan.duration_days }} days
+        </p>
+
+        <div class="checkout-notice">
+            DEMO PAYMENT — NO REAL MONEY CHARGED.
+            This checkout is part of a student project.
+            Do not enter real card or banking information.
+        </div>
+
+        
+<form
+    method="POST"
+    action="{% url 'process_demo_payment' plan.id %}"
+    class="demo-payment-form"
+>
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        name="action"
+        value="success"
+        class="checkout-button"
+    >
+        Pay ₹{{ plan.price }} (Demo)
+    </button>
+
+    <button
+        type="submit"
+        name="action"
+        value="failed"
+        class="checkout-button checkout-failed"
+    >
+        Simulate Payment Failure
+    </button>
+
+    <button
+        type="submit"
+        name="action"
+        value="cancelled"
+        class="checkout-button checkout-cancelled"
+    >
+        Cancel Demo Payment
+    </button>
+</form>
+
+        <a
+            href="{% url 'membership_plans' %}"
+            class="checkout-back"
+        >
+            ← Back to Membership Plans
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Membership Plans | FormaFit Studio
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+    <div class="membership-messages">
+
+        {% for message in messages %}
+
+            <div class="membership-alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    </div>
+{% endif %}
+
+
+<section class="membership-hero">
+
+    <span class="eyebrow">
+        THE FORMAFIT EXPERIENCE
+    </span>
+
+    <h1>
+        Invest in <em>yourself.</em>
+    </h1>
+
+    <p>
+        Your strongest chapter starts here.
+        Choose a membership that fits your goals.
+    </p>
+
+</section>
+
+<section class="membership-section section">
+
+    <div class="membership-heading">
+
+        <span class="eyebrow">
+            OUR MEMBERSHIPS
+        </span>
+
+        <h2>
+            Find your <em>perfect fit.</em>
+        </h2>
+
+    </div>
+
+    <div class="membership-grid">
+
+        {% for plan in plans %}
+
+        <article class="membership-card">
+
+            <span class="membership-tag">
+                FORMAFIT MEMBERSHIP
+            </span>
+
+            <h3>{{ plan.name }}</h3>
+
+            <p class="membership-description">
+                {{ plan.description }}
+            </p>
+
+            <div class="membership-price">
+                ₹{{ plan.price|floatformat:0 }}
+                <span>
+                    / {{ plan.duration_days }} days
+                </span>
+            </div>
+
+            <div class="membership-benefits">
+
+                <h4>What's included</h4>
+
+                <p>
+                    {{ plan.benefits|linebreaksbr }}
+                </p>
+
+            </div>
+
+            
+            
+            <form method="POST"
+                action="{% url 'enroll_membership' plan.id %}">
+
+    {% csrf_token %}
+
+             <button type="submit"
+                class="membership-button membership-enroll-btn">
+                Enroll Now ↗
+            </button>
+
+            </form>
+
+
+
+        </article>
+
+        {% empty %}
+
+        <div class="workout-empty">
+            <h3>No membership plans available.</h3>
+            <p>Please check back soon.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

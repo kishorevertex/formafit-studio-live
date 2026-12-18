@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Workout History | FormaFit Studio
+{% endblock %}
+
+{% block content %}
+
+<section class="workouts-hero">
+    <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+
+    <h1>Workout <em>History.</em></h1>
+
+    <p>Every completed workout brings you closer to your goals.</p>
+</section>
+
+<section class="workouts-section section">
+
+    <div class="workouts-heading">
+        <span class="eyebrow">YOUR PROGRESS</span>
+        <h2>Completed <em>sessions.</em></h2>
+    </div>
+
+    <div class="history-list">
+
+        {% for log in logs %}
+
+        <article class="history-card">
+
+            <div>
+                <span class="eyebrow">COMPLETED WORKOUT</span>
+
+                <h3>{{ log.workout_plan.name }}</h3>
+
+                <p>
+                    {{ log.completed_at|date:"d M Y, h:i A" }}
+                </p>
+            </div>
+
+            <span class="history-check">✓ Completed</span>
+
+        </article>
+
+        {% empty %}
+
+        <div class="workout-empty">
+            <h3>No completed workouts yet.</h3>
+            <p>Complete your first workout to see it here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'workout_list' %}" class="primary-button">
+        Explore Workouts ↗
+    </a>
+
+</section>
+
+{% endblock %}
